@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Tradewatch.Test/Tradewatch.Test.csproj" />
+  <Project Path="src/Tradewatch/Tradewatch.csproj" />
+</Solution>

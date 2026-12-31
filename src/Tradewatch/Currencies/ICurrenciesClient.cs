@@ -46,4 +46,22 @@ public partial interface ICurrenciesClient
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Get historical OHLC candles for a symbol in a selected resolution and time range.
+    /// </summary>
+    WithRawResponseTask<HistoricalOhlcResponse> GetHistoricalOhlcAsync(
+        CurrenciesGetHistoricalOhlcRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+    /// </summary>
+    WithRawResponseTask<CursorPageTCustomizedHistoricalRawTick> GetHistoricalTicksAsync(
+        CurrenciesGetHistoricalTicksRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 }

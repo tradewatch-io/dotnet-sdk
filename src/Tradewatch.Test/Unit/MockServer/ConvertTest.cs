@@ -51,15 +51,15 @@ public class ConvertTest : BaseMockServerTest
     {
         const string mockResponse = """
             {
-              "result": 0,
-              "query": {
-                "to": "string",
-                "from": "string"
-              },
               "info": {
-                "rate": 1.23456,
-                "timestamp": 1704882030
-              }
+                "timestamp": 1704882030,
+                "rate": 1.23456
+              },
+              "query": {
+                "from": "string",
+                "to": "string"
+              },
+              "result": 0
             }
             """;
 

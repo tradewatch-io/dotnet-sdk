@@ -59,7 +59,7 @@ public class GetQuotesTest_ : BaseMockServerTest
             {
               "items": [
                 {
-                  "symbol": "symbol",
+                  "symbol": "string",
                   "ask": 1.23456,
                   "bid": 1.23456,
                   "mid": 1.23456,
@@ -74,7 +74,8 @@ public class GetQuotesTest_ : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/commodities/quotes")
-                    .WithParam("symbols", "symbols")
+                    .WithParam("symbols", "GOLD,BRENT")
+                    .WithParam("precision", "2")
                     .UsingGet()
             )
             .RespondWith(
@@ -85,7 +86,7 @@ public class GetQuotesTest_ : BaseMockServerTest
             );
 
         var response = await Client.Commodities.GetQuotesAsync(
-            new CommoditiesGetQuotesRequest { Symbols = "symbols" }
+            new CommoditiesGetQuotesRequest { Symbols = "GOLD,BRENT", Precision = 2 }
         );
         JsonAssert.AreEqual(response, mockResponse);
     }

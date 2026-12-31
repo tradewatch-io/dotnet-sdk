@@ -1008,7 +1008,9 @@ public partial class StocksClient : IStocksClient
     /// Get the last quote tick for the provided symbols.
     /// </summary>
     /// <example><code>
-    /// await client.Stocks.GetQuotesAsync(new StocksGetQuotesRequest { Symbols = "symbols" });
+    /// await client.Stocks.GetQuotesAsync(
+    ///     new StocksGetQuotesRequest { Symbols = "AAPL,MSFT", Precision = 2 }
+    /// );
     /// </code></example>
     public WithRawResponseTask<LastQuotes> GetQuotesAsync(
         StocksGetQuotesRequest request,
@@ -1025,7 +1027,7 @@ public partial class StocksClient : IStocksClient
     /// Get the last quote tick for the provided symbol.
     /// </summary>
     /// <example><code>
-    /// await client.Stocks.GetQuoteAsync(new StocksGetQuoteRequest { Symbol = "symbol" });
+    /// await client.Stocks.GetQuoteAsync(new StocksGetQuoteRequest { Symbol = "AAPL", Precision = 2 });
     /// </code></example>
     public WithRawResponseTask<LastQuote> GetQuoteAsync(
         StocksGetQuoteRequest request,
@@ -1154,8 +1156,8 @@ public partial class StocksClient : IStocksClient
     ///     new StocksGetMarketHolidaysRequest
     ///     {
     ///         Mic = "XNYS",
-    ///         Start = new DateOnly(2026, 2, 17),
-    ///         End = new DateOnly(2026, 2, 24),
+    ///         Start = new DateOnly(2026, 2, 20),
+    ///         End = new DateOnly(2026, 2, 27),
     ///     }
     /// );
     /// </code></example>
@@ -1191,10 +1193,10 @@ public partial class StocksClient : IStocksClient
     /// await client.Stocks.GetHistoricalOhlcAsync(
     ///     new StocksGetHistoricalOhlcRequest
     ///     {
-    ///         Symbol = "symbol",
-    ///         Resolution = HistoricalDataResolution.Value5,
-    ///         Start = 1,
-    ///         End = 1,
+    ///         Symbol = "AAPL",
+    ///         Resolution = HistoricalDataResolution.Value86400,
+    ///         Start = 1797206400,
+    ///         End = 1797552000,
     ///     }
     /// );
     /// </code></example>
@@ -1216,9 +1218,9 @@ public partial class StocksClient : IStocksClient
     /// await client.Stocks.GetHistoricalTicksAsync(
     ///     new StocksGetHistoricalTicksRequest
     ///     {
-    ///         Symbol = "symbol",
-    ///         Start = 1,
-    ///         End = 1,
+    ///         Symbol = "AAPL",
+    ///         Start = 1797345000,
+    ///         End = 1797345060,
     ///     }
     /// );
     /// </code></example>

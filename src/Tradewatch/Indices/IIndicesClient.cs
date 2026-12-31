@@ -37,4 +37,22 @@ public partial interface IIndicesClient
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Get historical OHLC candles for a symbol in a selected resolution and time range.
+    /// </summary>
+    WithRawResponseTask<HistoricalOhlcResponse> GetHistoricalOhlcAsync(
+        IndicesGetHistoricalOhlcRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+    /// </summary>
+    WithRawResponseTask<CursorPageTCustomizedHistoricalRawTick> GetHistoricalTicksAsync(
+        IndicesGetHistoricalTicksRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 }

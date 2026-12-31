@@ -65,13 +65,13 @@ public class GetTradingHoursTest : BaseMockServerTest
         const string mockResponse = """
             [
               {
-                "holiday_name": "string",
                 "mic": "string",
+                "date": "string",
                 "day_of_week": "string",
+                "is_early_close": false,
                 "open_time": "2025-01-01T00:00:00.000Z",
                 "close_time": "2025-01-01T00:00:00.000Z",
-                "date": "string",
-                "is_early_close": false
+                "holiday_name": "string"
               }
             ]
             """;

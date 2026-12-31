@@ -46,11 +46,11 @@ public class GetQuoteTest_ : BaseMockServerTest
     {
         const string mockResponse = """
             {
-              "mid": 1.23456,
-              "timestamp": 1704882030,
               "symbol": "string",
               "ask": 1.23456,
-              "bid": 1.23456
+              "bid": 1.23456,
+              "mid": 1.23456,
+              "timestamp": 1704882030
             }
             """;
 

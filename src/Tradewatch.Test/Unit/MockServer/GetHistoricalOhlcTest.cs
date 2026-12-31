@@ -45,7 +45,7 @@ public class GetHistoricalOhlcTest : BaseMockServerTest
             .Given(
                 WireMock
                     .RequestBuilders.Request.Create()
-                    .WithPath("/stocks/symbol/ohlc")
+                    .WithPath("/currencies/symbol/ohlc")
                     .WithParam("resolution", "5")
                     .WithParam("start", "1")
                     .WithParam("end", "1")
@@ -58,8 +58,8 @@ public class GetHistoricalOhlcTest : BaseMockServerTest
                     .WithBody(mockResponse)
             );
 
-        var response = await Client.Stocks.GetHistoricalOhlcAsync(
-            new StocksGetHistoricalOhlcRequest
+        var response = await Client.Currencies.GetHistoricalOhlcAsync(
+            new CurrenciesGetHistoricalOhlcRequest
             {
                 Symbol = "symbol",
                 Resolution = HistoricalDataResolution.Value5,
@@ -75,19 +75,19 @@ public class GetHistoricalOhlcTest : BaseMockServerTest
     {
         const string mockResponse = """
             {
-              "symbol": "symbol",
-              "resolution": "resolution",
+              "symbol": "string",
+              "resolution": "string",
               "items": [
                 {
-                  "time": 1,
-                  "open_ask": 1.1,
-                  "high_ask": 1.1,
-                  "low_ask": 1.1,
-                  "close_ask": 1.1,
-                  "open_bid": 1.1,
-                  "high_bid": 1.1,
-                  "low_bid": 1.1,
-                  "close_bid": 1.1
+                  "time": 0,
+                  "open_ask": 0,
+                  "high_ask": 0,
+                  "low_ask": 0,
+                  "close_ask": 0,
+                  "open_bid": 0,
+                  "high_bid": 0,
+                  "low_bid": 0,
+                  "close_bid": 0
                 }
               ]
             }
@@ -97,10 +97,10 @@ public class GetHistoricalOhlcTest : BaseMockServerTest
             .Given(
                 WireMock
                     .RequestBuilders.Request.Create()
-                    .WithPath("/stocks/symbol/ohlc")
-                    .WithParam("resolution", "5")
-                    .WithParam("start", "1")
-                    .WithParam("end", "1")
+                    .WithPath("/currencies/EURUSD/ohlc")
+                    .WithParam("resolution", "86400")
+                    .WithParam("start", "1797206400")
+                    .WithParam("end", "1797552000")
                     .UsingGet()
             )
             .RespondWith(
@@ -110,13 +110,13 @@ public class GetHistoricalOhlcTest : BaseMockServerTest
                     .WithBody(mockResponse)
             );
 
-        var response = await Client.Stocks.GetHistoricalOhlcAsync(
-            new StocksGetHistoricalOhlcRequest
+        var response = await Client.Currencies.GetHistoricalOhlcAsync(
+            new CurrenciesGetHistoricalOhlcRequest
             {
-                Symbol = "symbol",
-                Resolution = HistoricalDataResolution.Value5,
-                Start = 1,
-                End = 1,
+                Symbol = "EURUSD",
+                Resolution = HistoricalDataResolution.Value86400,
+                Start = 1797206400,
+                End = 1797552000,
             }
         );
         JsonAssert.AreEqual(response, mockResponse);

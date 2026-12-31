@@ -46,11 +46,11 @@ public class GetQuoteTest : BaseMockServerTest
     {
         const string mockResponse = """
             {
-              "mid": 1.23456,
-              "timestamp": 1704882030,
               "symbol": "string",
               "ask": 1.23456,
-              "bid": 1.23456
+              "bid": 1.23456,
+              "mid": 1.23456,
+              "timestamp": 1704882030
             }
             """;
 
@@ -59,7 +59,7 @@ public class GetQuoteTest : BaseMockServerTest
                 WireMock
                     .RequestBuilders.Request.Create()
                     .WithPath("/currencies/quote")
-                    .WithParam("symbol", "EUR-USD")
+                    .WithParam("symbol", "EURUSD")
                     .WithParam("precision", "4")
                     .UsingGet()
             )
@@ -71,7 +71,7 @@ public class GetQuoteTest : BaseMockServerTest
             );
 
         var response = await Client.Currencies.GetQuoteAsync(
-            new CurrenciesGetQuoteRequest { Symbol = "EUR-USD", Precision = 4 }
+            new CurrenciesGetQuoteRequest { Symbol = "EURUSD", Precision = 4 }
         );
         JsonAssert.AreEqual(response, mockResponse);
     }

@@ -94,8 +94,8 @@ public class GetMarketHolidaysTest : BaseMockServerTest
                     .RequestBuilders.Request.Create()
                     .WithPath("/stocks/markets/holidays")
                     .WithParam("mic", "XNYS")
-                    .WithParam("start", "2026-02-17")
-                    .WithParam("end", "2026-02-24")
+                    .WithParam("start", "2026-02-20")
+                    .WithParam("end", "2026-02-27")
                     .UsingGet()
             )
             .RespondWith(
@@ -109,8 +109,8 @@ public class GetMarketHolidaysTest : BaseMockServerTest
             new StocksGetMarketHolidaysRequest
             {
                 Mic = "XNYS",
-                Start = new DateOnly(2026, 2, 17),
-                End = new DateOnly(2026, 2, 24),
+                Start = new DateOnly(2026, 2, 20),
+                End = new DateOnly(2026, 2, 27),
             }
         );
         JsonAssert.AreEqual(response, mockResponse);

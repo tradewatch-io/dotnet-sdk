@@ -144,7 +144,9 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```csharp
-await client.Currencies.GetQuotesAsync(new CurrenciesGetQuotesRequest { Symbols = "symbols" });
+await client.Currencies.GetQuotesAsync(
+    new CurrenciesGetQuotesRequest { Symbols = "EURUSD,GBPUSD", Precision = 4 }
+);
 ```
 </dd>
 </dl>
@@ -199,7 +201,7 @@ Get the last quote tick for the provided symbol.
 
 ```csharp
 await client.Currencies.GetQuoteAsync(
-    new CurrenciesGetQuoteRequest { Symbol = "EUR-USD", Precision = 4 }
+    new CurrenciesGetQuoteRequest { Symbol = "EURUSD", Precision = 4 }
 );
 ```
 </dd>
@@ -335,6 +337,129 @@ await client.Currencies.GetInsightsAsync(new CurrenciesGetInsightsRequest());
 </dl>
 </details>
 
+<details><summary><code>client.Currencies.<a href="/src/Tradewatch/Currencies/CurrenciesClient.cs">GetHistoricalOhlcAsync</a>(CurrenciesGetHistoricalOhlcRequest { ... }) -> WithRawResponseTask&lt;HistoricalOhlcResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Currencies.GetHistoricalOhlcAsync(
+    new CurrenciesGetHistoricalOhlcRequest
+    {
+        Symbol = "EURUSD",
+        Resolution = HistoricalDataResolution.Value86400,
+        Start = 1797206400,
+        End = 1797552000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CurrenciesGetHistoricalOhlcRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Currencies.<a href="/src/Tradewatch/Currencies/CurrenciesClient.cs">GetHistoricalTicksAsync</a>(CurrenciesGetHistoricalTicksRequest { ... }) -> WithRawResponseTask&lt;CursorPageTCustomizedHistoricalRawTick&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Currencies.GetHistoricalTicksAsync(
+    new CurrenciesGetHistoricalTicksRequest
+    {
+        Symbol = "EURUSD",
+        Start = 1797345000,
+        End = 1797345060,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CurrenciesGetHistoricalTicksRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.Crypto.<a href="/src/Tradewatch/Crypto/CryptoClient.cs">ConvertAsync</a>(CryptoConvertRequest { ... }) -> WithRawResponseTask&lt;CryptoConversion&gt;</code></summary>
 <dl>
@@ -457,7 +582,7 @@ Get the last quote tick for the provided symbols.
 
 ```csharp
 await client.Crypto.GetQuotesAsync(
-    new CryptoGetQuotesRequest { Symbols = "BTC-USD,ETH-USD", Precision = 2 }
+    new CryptoGetQuotesRequest { Symbols = "BTCUSD,SOLUSD", Precision = 2 }
 );
 ```
 </dd>
@@ -512,7 +637,7 @@ Get the last quote tick for the provided symbol.
 <dd>
 
 ```csharp
-await client.Crypto.GetQuoteAsync(new CryptoGetQuoteRequest { Symbol = "BTC-USD", Precision = 2 });
+await client.Crypto.GetQuoteAsync(new CryptoGetQuoteRequest { Symbol = "BTCUSD", Precision = 2 });
 ```
 </dd>
 </dl>
@@ -647,6 +772,129 @@ await client.Crypto.GetInsightsAsync(new CryptoGetInsightsRequest());
 </dl>
 </details>
 
+<details><summary><code>client.Crypto.<a href="/src/Tradewatch/Crypto/CryptoClient.cs">GetHistoricalOhlcAsync</a>(CryptoGetHistoricalOhlcRequest { ... }) -> WithRawResponseTask&lt;HistoricalOhlcResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Crypto.GetHistoricalOhlcAsync(
+    new CryptoGetHistoricalOhlcRequest
+    {
+        Symbol = "BTCUSD",
+        Resolution = HistoricalDataResolution.Value86400,
+        Start = 1797206400,
+        End = 1797552000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CryptoGetHistoricalOhlcRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Crypto.<a href="/src/Tradewatch/Crypto/CryptoClient.cs">GetHistoricalTicksAsync</a>(CryptoGetHistoricalTicksRequest { ... }) -> WithRawResponseTask&lt;CursorPageTCustomizedHistoricalRawTick&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Crypto.GetHistoricalTicksAsync(
+    new CryptoGetHistoricalTicksRequest
+    {
+        Symbol = "BTCUSD",
+        Start = 1797345000,
+        End = 1797345060,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CryptoGetHistoricalTicksRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.Indices.<a href="/src/Tradewatch/Indices/IndicesClient.cs">GetQuotesAsync</a>(IndicesGetQuotesRequest { ... }) -> WithRawResponseTask&lt;LastQuotes&gt;</code></summary>
 <dl>
@@ -675,7 +923,9 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```csharp
-await client.Indices.GetQuotesAsync(new IndicesGetQuotesRequest { Symbols = "symbols" });
+await client.Indices.GetQuotesAsync(
+    new IndicesGetQuotesRequest { Symbols = "SP500,NAS100", Precision = 2 }
+);
 ```
 </dd>
 </dl>
@@ -729,7 +979,7 @@ Get the last quote tick for the provided symbol.
 <dd>
 
 ```csharp
-await client.Indices.GetQuoteAsync(new IndicesGetQuoteRequest { Symbol = "DJI", Precision = 2 });
+await client.Indices.GetQuoteAsync(new IndicesGetQuoteRequest { Symbol = "SP500", Precision = 2 });
 ```
 </dd>
 </dl>
@@ -864,6 +1114,129 @@ await client.Indices.GetInsightsAsync(new IndicesGetInsightsRequest());
 </dl>
 </details>
 
+<details><summary><code>client.Indices.<a href="/src/Tradewatch/Indices/IndicesClient.cs">GetHistoricalOhlcAsync</a>(IndicesGetHistoricalOhlcRequest { ... }) -> WithRawResponseTask&lt;HistoricalOhlcResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Indices.GetHistoricalOhlcAsync(
+    new IndicesGetHistoricalOhlcRequest
+    {
+        Symbol = "SP500",
+        Resolution = HistoricalDataResolution.Value86400,
+        Start = 1797206400,
+        End = 1797552000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IndicesGetHistoricalOhlcRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Indices.<a href="/src/Tradewatch/Indices/IndicesClient.cs">GetHistoricalTicksAsync</a>(IndicesGetHistoricalTicksRequest { ... }) -> WithRawResponseTask&lt;CursorPageTCustomizedHistoricalRawTick&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Indices.GetHistoricalTicksAsync(
+    new IndicesGetHistoricalTicksRequest
+    {
+        Symbol = "SP500",
+        Start = 1797345000,
+        End = 1797345060,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IndicesGetHistoricalTicksRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.Stocks.<a href="/src/Tradewatch/Stocks/StocksClient.cs">GetQuotesAsync</a>(StocksGetQuotesRequest { ... }) -> WithRawResponseTask&lt;LastQuotes&gt;</code></summary>
 <dl>
@@ -892,7 +1265,9 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```csharp
-await client.Stocks.GetQuotesAsync(new StocksGetQuotesRequest { Symbols = "symbols" });
+await client.Stocks.GetQuotesAsync(
+    new StocksGetQuotesRequest { Symbols = "AAPL,MSFT", Precision = 2 }
+);
 ```
 </dd>
 </dl>
@@ -946,7 +1321,7 @@ Get the last quote tick for the provided symbol.
 <dd>
 
 ```csharp
-await client.Stocks.GetQuoteAsync(new StocksGetQuoteRequest { Symbol = "symbol" });
+await client.Stocks.GetQuoteAsync(new StocksGetQuoteRequest { Symbol = "AAPL", Precision = 2 });
 ```
 </dd>
 </dl>
@@ -1320,8 +1695,8 @@ await client.Stocks.GetMarketHolidaysAsync(
     new StocksGetMarketHolidaysRequest
     {
         Mic = "XNYS",
-        Start = new DateOnly(2026, 2, 17),
-        End = new DateOnly(2026, 2, 24),
+        Start = new DateOnly(2026, 2, 20),
+        End = new DateOnly(2026, 2, 27),
     }
 );
 ```
@@ -1420,10 +1795,10 @@ Get historical OHLC candles for a symbol in a selected resolution and time range
 await client.Stocks.GetHistoricalOhlcAsync(
     new StocksGetHistoricalOhlcRequest
     {
-        Symbol = "symbol",
-        Resolution = HistoricalDataResolution.Value5,
-        Start = 1,
-        End = 1,
+        Symbol = "AAPL",
+        Resolution = HistoricalDataResolution.Value86400,
+        Start = 1797206400,
+        End = 1797552000,
     }
 );
 ```
@@ -1482,9 +1857,9 @@ Get raw historical ticks for a symbol in a selected time range using cursor pagi
 await client.Stocks.GetHistoricalTicksAsync(
     new StocksGetHistoricalTicksRequest
     {
-        Symbol = "symbol",
-        Start = 1,
-        End = 1,
+        Symbol = "AAPL",
+        Start = 1797345000,
+        End = 1797345060,
     }
 );
 ```
@@ -1541,7 +1916,9 @@ Get the last quote tick for the provided symbols.
 <dd>
 
 ```csharp
-await client.Commodities.GetQuotesAsync(new CommoditiesGetQuotesRequest { Symbols = "symbols" });
+await client.Commodities.GetQuotesAsync(
+    new CommoditiesGetQuotesRequest { Symbols = "GOLD,BRENT", Precision = 2 }
+);
 ```
 </dd>
 </dl>
@@ -1761,6 +2138,129 @@ Get list of available commodity types
 ```csharp
 await client.Commodities.GetTypesAsync();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Commodities.<a href="/src/Tradewatch/Commodities/CommoditiesClient.cs">GetHistoricalOhlcAsync</a>(CommoditiesGetHistoricalOhlcRequest { ... }) -> WithRawResponseTask&lt;HistoricalOhlcResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Commodities.GetHistoricalOhlcAsync(
+    new CommoditiesGetHistoricalOhlcRequest
+    {
+        Symbol = "GOLD",
+        Resolution = HistoricalDataResolution.Value86400,
+        Start = 1797206400,
+        End = 1797552000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CommoditiesGetHistoricalOhlcRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Commodities.<a href="/src/Tradewatch/Commodities/CommoditiesClient.cs">GetHistoricalTicksAsync</a>(CommoditiesGetHistoricalTicksRequest { ... }) -> WithRawResponseTask&lt;CursorPageTCustomizedHistoricalRawTick&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Commodities.GetHistoricalTicksAsync(
+    new CommoditiesGetHistoricalTicksRequest
+    {
+        Symbol = "GOLD",
+        Start = 1797345000,
+        End = 1797345060,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CommoditiesGetHistoricalTicksRequest` 
+    
 </dd>
 </dl>
 </dd>

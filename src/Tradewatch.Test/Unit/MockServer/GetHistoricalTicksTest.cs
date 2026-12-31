@@ -38,7 +38,7 @@ public class GetHistoricalTicksTest : BaseMockServerTest
             .Given(
                 WireMock
                     .RequestBuilders.Request.Create()
-                    .WithPath("/stocks/symbol/ticks")
+                    .WithPath("/currencies/symbol/ticks")
                     .WithParam("start", "1")
                     .WithParam("end", "1")
                     .UsingGet()
@@ -50,8 +50,8 @@ public class GetHistoricalTicksTest : BaseMockServerTest
                     .WithBody(mockResponse)
             );
 
-        var response = await Client.Stocks.GetHistoricalTicksAsync(
-            new StocksGetHistoricalTicksRequest
+        var response = await Client.Currencies.GetHistoricalTicksAsync(
+            new CurrenciesGetHistoricalTicksRequest
             {
                 Symbol = "symbol",
                 Start = 1,
@@ -68,17 +68,12 @@ public class GetHistoricalTicksTest : BaseMockServerTest
             {
               "items": [
                 {
-                  "time": "2024-01-15T09:30:00.000Z",
-                  "ask": 1.1,
-                  "bid": 1.1,
-                  "mid": 1.1
+                  "time": "2025-01-01T00:00:00.000Z",
+                  "ask": 0,
+                  "bid": 0,
+                  "mid": 0
                 }
-              ],
-              "total": 1,
-              "current_page": "current_page",
-              "current_page_backwards": "current_page_backwards",
-              "previous_page": "previous_page",
-              "next_page": "next_page"
+              ]
             }
             """;
 
@@ -86,9 +81,9 @@ public class GetHistoricalTicksTest : BaseMockServerTest
             .Given(
                 WireMock
                     .RequestBuilders.Request.Create()
-                    .WithPath("/stocks/symbol/ticks")
-                    .WithParam("start", "1")
-                    .WithParam("end", "1")
+                    .WithPath("/currencies/EURUSD/ticks")
+                    .WithParam("start", "1797345000")
+                    .WithParam("end", "1797345060")
                     .UsingGet()
             )
             .RespondWith(
@@ -98,12 +93,12 @@ public class GetHistoricalTicksTest : BaseMockServerTest
                     .WithBody(mockResponse)
             );
 
-        var response = await Client.Stocks.GetHistoricalTicksAsync(
-            new StocksGetHistoricalTicksRequest
+        var response = await Client.Currencies.GetHistoricalTicksAsync(
+            new CurrenciesGetHistoricalTicksRequest
             {
-                Symbol = "symbol",
-                Start = 1,
-                End = 1,
+                Symbol = "EURUSD",
+                Start = 1797345000,
+                End = 1797345060,
             }
         );
         JsonAssert.AreEqual(response, mockResponse);

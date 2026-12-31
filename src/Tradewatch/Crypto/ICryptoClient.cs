@@ -54,4 +54,22 @@ public partial interface ICryptoClient
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
+
+    /// <summary>
+    /// Get historical OHLC candles for a symbol in a selected resolution and time range.
+    /// </summary>
+    WithRawResponseTask<HistoricalOhlcResponse> GetHistoricalOhlcAsync(
+        CryptoGetHistoricalOhlcRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
+    /// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+    /// </summary>
+    WithRawResponseTask<CursorPageTCustomizedHistoricalRawTick> GetHistoricalTicksAsync(
+        CryptoGetHistoricalTicksRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 }

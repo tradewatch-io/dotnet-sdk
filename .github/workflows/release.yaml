@@ -13,7 +13,7 @@ permissions:
 jobs:
   release-please:
     if: ${{ github.ref_name == 'main' }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - name: Run release-please
         uses: googleapis/release-please-action@v4

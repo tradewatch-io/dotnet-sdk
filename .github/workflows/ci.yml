@@ -8,7 +8,7 @@ env:
 
 jobs:
   compile:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
@@ -34,7 +34,7 @@ jobs:
         run: dotnet build src/Tradewatch/Tradewatch.csproj -c Release --no-restore
 
   unit-tests:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repo
